@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiro_health | Masajes & Quiropráctica · Sevilla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #060606;
+      --dark: #0e0e0e;
+      --dark2: #161616;
+      --charcoal: #1f1f1f;
+      --gold: #c9a96e;
+      --gold2: #d4af37;
+      --gold-light: #e8c94a;
+      --white: #fff;
+      --muted: rgba(255,255,255,.4);
+      --mid: rgba(255,255,255,.65);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 6%; transition: all .4s;
+    }
+    nav.scrolled { background: rgba(6,6,6,.97); backdrop-filter: blur(20px); padding: 14px 6%; border-bottom: 1px solid rgba(212,175,55,.12); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--white); letter-spacing: 3px; text-transform: uppercase; }
+    .nav-logo span { color: var(--gold2); font-style: italic; }
+    .nav-links { display: flex; gap: 34px; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.5); transition: color .3s; }
+    .nav-links a:hover { color: var(--gold2); }
+    .nav-cta { border: 1px solid var(--gold2) !important; color: var(--gold2) !important; padding: 10px 24px !important; transition: all .3s !important; }
+    .nav-cta:hover { background: var(--gold2) !important; color: var(--black) !important; }
+
+    /* HERO */
+    .hero { height: 100vh; min-height: 700px; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1920&q=85') center/cover no-repeat; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(6,6,6,.75) 0%, rgba(6,6,6,.5) 50%, rgba(6,6,6,.92) 100%); }
+    .hero-content { position: relative; z-index: 1; max-width: 820px; padding: 0 24px; }
+    .hero-eyebrow { font-size: 9px; font-weight: 500; letter-spacing: 6px; text-transform: uppercase; color: var(--gold2); display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 30px; animation: fadeUp .8s ease both; }
+    .hero-eyebrow::before, .hero-eyebrow::after { content: ''; flex: 1; max-width: 50px; height: 1px; background: var(--gold2); opacity: .4; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(58px, 10vw, 108px); font-weight: 300; line-height: .9; animation: fadeUp .9s ease both .1s; }
+    .hero h1 em { font-style: italic; color: var(--gold2); display: block; font-size: .5em; letter-spacing: 7px; margin-top: 12px; }
+    .hero-stars { color: var(--gold2); font-size: 18px; letter-spacing: 5px; margin: 28px 0 8px; animation: fadeUp .9s ease both .2s; }
+    .hero-stars span { font-size: 10px; color: rgba(255,255,255,.45); margin-left: 10px; vertical-align: middle; letter-spacing: 2px; }
+    .hero-tagline { font-size: 13px; color: var(--mid); line-height: 2; font-weight: 300; letter-spacing: .5px; margin-bottom: 54px; animation: fadeUp .9s ease both .3s; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: fadeUp .9s ease both .4s; }
+    .btn-gold { display: inline-block; background: var(--gold2); color: var(--black); text-decoration: none; padding: 16px 44px; font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; transition: all .3s; }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,.3); }
+    .btn-ghost { display: inline-block; border: 1px solid rgba(255,255,255,.22); color: var(--white); text-decoration: none; padding: 16px 44px; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; transition: all .3s; }
+    .btn-ghost:hover { border-color: var(--gold2); color: var(--gold2); }
+    .scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; animation: fadeUp 1s ease both .7s; }
+    .scroll-hint span { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,.3); }
+    .scroll-hint::after { content: ''; width: 1px; height: 46px; background: linear-gradient(to bottom, var(--gold2), transparent); animation: scrollLine 1.8s ease-in-out infinite; }
+
+    /* MARQUEE */
+    .marquee-wrap { background: var(--gold2); padding: 12px 0; overflow: hidden; }
+    .marquee-track { display: flex; width: max-content; animation: marquee 24s linear infinite; }
+    .marquee-track span { font-size: 9px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--black); padding: 0 38px; white-space: nowrap; }
+    .marquee-track span::before { content: '◆'; margin-right: 38px; opacity: .4; }
+
+    /* ABOUT */
+    .about { background: var(--black); padding: 130px 6% 80px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .about-img { position: relative; }
+    .about-img img { width: 100%; height: 600px; object-fit: cover; display: block; filter: brightness(.82); transition: filter .5s; }
+    .about-img:hover img { filter: brightness(1); }
+    .about-badge { position: absolute; bottom: -24px; left: -24px; background: var(--gold2); padding: 30px 36px; }
+    .about-badge .n { font-family: 'Cormorant Garamond', serif; font-size: 44px; color: var(--black); line-height: 1; }
+    .about-badge .l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(0,0,0,.5); margin-top: 4px; }
+    .eyebrow { font-size: 9px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; color: var(--gold2); margin-bottom: 18px; }
+    .about-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 5vw, 68px); font-weight: 300; line-height: 1.02; margin-bottom: 28px; }
+    .about-text h2 em { font-style: italic; color: var(--gold2); }
+    .about-text p { font-size: 13px; color: var(--muted); line-height: 2.1; font-weight: 300; margin-bottom: 16px; }
+    .divider { width: 60px; height: 1px; background: var(--gold2); opacity: .45; margin: 34px 0; }
+    .about-nums { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,.06); margin-top: 38px; }
+    .a-num { background: var(--dark2); padding: 30px 22px; text-align: center; transition: background .3s; }
+    .a-num:hover { background: var(--charcoal); }
+    .a-num .n { font-family: 'Cormorant Garamond', serif; font-size: 46px; color: var(--gold2); line-height: 1; }
+    .a-num .l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+
+    /* SERVICES */
+    .services { background: var(--dark); padding: 130px 6%; }
+    .sec-hdr { text-align: center; margin-bottom: 76px; }
+    .sec-hdr h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 5vw, 68px); font-weight: 300; }
+    .sec-hdr h2 em { font-style: italic; color: var(--gold2); }
+    .srv-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,.06); max-width: 1200px; margin: 0 auto; }
+    .srv { background: var(--dark2); padding: 56px 42px; transition: all .4s; position: relative; overflow: hidden; }
+    .srv::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--gold2); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+    .srv:hover { background: #1a1a1a; transform: translateY(-6px); }
+    .srv:hover::after { transform: scaleX(1); }
+    .srv-n { font-family: 'Cormorant Garamond', serif; font-size: 72px; color: rgba(212,175,55,.07); line-height: 1; position: absolute; top: 14px; right: 22px; transition: color .4s; }
+    .srv:hover .srv-n { color: rgba(212,175,55,.16); }
+    .srv-icon { font-size: 36px; display: block; margin-bottom: 24px; }
+    .srv h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--white); margin-bottom: 10px; }
+    .srv-line { width: 28px; height: 1px; background: var(--gold2); opacity: .5; margin: 16px 0; }
+    .srv p { font-size: 12px; color: var(--muted); line-height: 1.95; font-weight: 300; }
+
+    /* WHY */
+    .why { background: var(--black); padding: 130px 6%; }
+    .why-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
+    .why-left h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 5vw, 68px); font-weight: 300; line-height: 1.05; }
+    .why-left h2 em { font-style: italic; color: var(--gold2); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,.06); }
+    .why-card { background: var(--dark2); padding: 44px 36px; transition: background .3s; }
+    .why-card:hover { background: var(--charcoal); }
+    .why-card .emoji { font-size: 40px; display: block; margin-bottom: 20px; }
+    .why-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--gold2); margin-bottom: 10px; }
+    .why-card p { font-size: 12px; color: var(--muted); line-height: 1.9; font-weight: 300; }
+
+    /* GALLERY */
+    .gallery { }
+    .gal-grid { display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: 300px 300px; gap: 3px; }
+    .gal-item { overflow: hidden; position: relative; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.72); transition: transform .7s, filter .5s; }
+    .gal-item:hover img { transform: scale(1.07); filter: brightness(1); }
+    .gal-ov { position: absolute; inset: 0; background: rgba(6,6,6,.2); display: flex; align-items: flex-end; padding: 22px; opacity: 0; transition: opacity .4s; }
+    .gal-item:hover .gal-ov { opacity: 1; }
+    .gal-lbl { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold2); }
+    .gal-item.span2 { grid-column: span 2; }
+    .gal-item.row2 { grid-row: span 2; }
+
+    /* REVIEWS */
+    .reviews { background: var(--dark); padding: 130px 6%; text-align: center; }
+    .reviews h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 5vw, 68px); font-weight: 300; margin-bottom: 76px; }
+    .reviews h2 em { font-style: italic; color: var(--gold2); }
+    .rev-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,.06); max-width: 1200px; margin: 0 auto; }
+    .rev { background: var(--dark2); padding: 50px 40px; text-align: left; transition: background .3s; }
+    .rev:hover { background: #1a1a1a; }
+    .rev-q { font-family: 'Cormorant Garamond', serif; font-size: 66px; color: var(--gold2); opacity: .22; line-height: .7; margin-bottom: 14px; }
+    .rev-txt { font-size: 13px; color: rgba(255,255,255,.48); line-height: 1.95; font-style: italic; font-weight: 300; margin-bottom: 28px; }
+    .rev-ft { display: flex; justify-content: space-between; align-items: center; }
+    .rev-author { font-size: 10px; font-weight: 600; color: var(--white); letter-spacing: 2px; text-transform: uppercase; }
+    .rev-author span { display: block; font-weight: 300; color: var(--muted); font-size: 10px; margin-top: 3px; letter-spacing: 1px; text-transform: none; }
+    .rev-stars { color: var(--gold2); font-size: 12px; letter-spacing: 2px; }
+
+    /* BOOKING */
+    .booking { position: relative; text-align: center; padding: 150px 6%; overflow: hidden; }
+    .booking-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1800&q=80') center/cover no-repeat; }
+    .booking-ov { position: absolute; inset: 0; background: rgba(6,6,6,.92); }
+    .booking-content { position: relative; z-index: 1; max-width: 660px; margin: 0 auto; }
+    .booking h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(50px, 7vw, 88px); font-weight: 300; margin-bottom: 22px; line-height: .95; }
+    .booking h2 em { font-style: italic; color: var(--gold2); }
+    .booking p { font-size: 13px; color: var(--muted); line-height: 2; margin-bottom: 52px; font-weight: 300; }
+    .booking-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-wa { display: inline-flex; align-items: center; gap: 12px; background: #25D366; color: var(--white); text-decoration: none; padding: 17px 44px; font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; transition: all .3s; }
+    .btn-wa:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(37,211,102,.3); }
+    .btn-wa svg { width: 19px; height: 19px; fill: white; flex-shrink: 0; }
+
+    /* SOCIAL */
+    .social-bar { background: var(--black); padding: 80px 6%; text-align: center; border-top: 1px solid rgba(255,255,255,.04); }
+    .social-bar h3 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; margin-bottom: 38px; }
+    .social-bar h3 em { color: var(--gold2); font-style: italic; }
+    .s-icons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .s-icon { display: flex; align-items: center; gap: 10px; padding: 13px 28px; text-decoration: none; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border: 1px solid; transition: all .3s; }
+    .s-icon svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .s-icon.ig { border-color: rgba(220,39,67,.3); color: #f06292; }
+    .s-icon.ig:hover { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; border-color: transparent; transform: translateY(-3px); }
+    .s-icon.fb { border-color: rgba(24,119,242,.3); color: #6fa0f5; }
+    .s-icon.fb:hover { background: #1877f2; color: #fff; border-color: transparent; transform: translateY(-3px); }
+    .s-icon.wa { border-color: rgba(37,211,102,.3); color: #4dde8a; }
+    .s-icon.wa:hover { background: #25D366; color: #fff; border-color: transparent; transform: translateY(-3px); }
+    .s-icon.tt { border-color: rgba(255,255,255,.1); color: rgba(255,255,255,.5); }
+    .s-icon.tt:hover { background: #010101; color: #fff; border-color: rgba(255,255,255,.2); transform: translateY(-3px); }
+
+    /* HOURS */
+    .hours { background: var(--dark); padding: 130px 6%; }
+    .hours-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+    .hours-left h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 4vw, 62px); font-weight: 300; margin-bottom: 28px; }
+    .hours-left h2 em { font-style: italic; color: var(--gold2); }
+    .hours-left p { font-size: 13px; color: var(--muted); line-height: 2; font-weight: 300; margin-bottom: 30px; }
+    .c-items { display: flex; flex-direction: column; gap: 14px; }
+    .c-item { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+    .c-item a { color: var(--gold2); text-decoration: none; }
+    .c-item a:hover { color: var(--gold-light); }
+    .h-row { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.05); transition: all .25s; }
+    .h-row:hover { padding-left: 12px; border-bottom-color: rgba(212,175,55,.25); }
+    .h-row:last-child { border-bottom: none; }
+    .h-day { font-size: 12px; font-weight: 500; color: var(--white); }
+    .h-time { font-size: 12px; color: var(--muted); font-weight: 300; }
+    .h-time.closed { color: rgba(239,68,68,.5); }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 1px solid rgba(255,255,255,.05); padding: 80px 6% 40px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto 56px; }
+    .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+    .f-logo span { color: var(--gold2); font-style: italic; }
+    .f-brand p { font-size: 12px; color: rgba(255,255,255,.26); line-height: 1.9; margin-bottom: 26px; }
+    .f-soc { display: flex; gap: 10px; }
+    .f-soc a { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all .3s; }
+    .f-soc a:hover { border-color: var(--gold2); }
+    .f-soc svg { width: 14px; height: 14px; fill: rgba(255,255,255,.3); transition: fill .3s; }
+    .f-soc a:hover svg { fill: var(--gold2); }
+    footer h5 { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold2); margin-bottom: 20px; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    footer ul li a { font-size: 12px; color: rgba(255,255,255,.26); text-decoration: none; transition: color .25s; }
+    footer ul li a:hover { color: var(--gold2); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.05); padding-top: 26px; display: flex; justify-content: space-between; max-width: 1200px; margin: 0 auto; }
+    .footer-bottom p { font-size: 11px; color: rgba(255,255,255,.16); }
+
+    .wa-float { position: fixed; bottom: 30px; right: 30px; width: 62px; height: 62px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(37,211,102,.4); z-index: 300; text-decoration: none; transition: all .3s; }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 27px; height: 27px; fill: white; }
+    .wa-pulse { position: absolute; width: 100%; height: 100%; border-radius: 50%; background: #25D366; opacity: .4; animation: pulse 2.2s ease-out infinite; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes marquee { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+    @keyframes scrollLine { 0%,100%{opacity:1;transform:scaleY(1)} 50%{opacity:.3;transform:scaleY(.4)} }
+    @keyframes pulse { 0%{transform:scale(1);opacity:.4} 100%{transform:scale(1.8);opacity:0} }
+    .reveal { opacity:0; transform:translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media(max-width:900px){
+      .nav-links{display:none;}
+      .about-grid{grid-template-columns:1fr;gap:50px;}
+      .about-badge{display:none;}
+      .srv-grid{grid-template-columns:1fr;}
+      .why-inner{grid-template-columns:1fr;gap:50px;}
+      .why-grid{grid-template-columns:1fr;}
+      .gal-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;}
+      .gal-item.span2,.gal-item.row2{grid-column:span 1;grid-row:span 1;}
+      .gal-item img{height:220px!important;}
+      .rev-grid{grid-template-columns:1fr;}
+      .hours-inner{grid-template-columns:1fr;gap:50px;}
+      .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+      .footer-bottom{flex-direction:column;gap:14px;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-logo">Quiro<span>_health</span></div>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
+      <li><a href="#horarios">Horarios</a></li>
+      <li><a href="https://wa.me/34629547469" class="nav-cta">Cita</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Sevilla · Andalucía · España</div>
+      <h1>Quiro<span style="color:var(--gold2)">_health</span><em>Masajes & Quiropráctica</em></h1>
+      <div class="hero-stars">★★★★★ <span>46 reseñas perfectas · 5 estrellas</span></div>
+      <p class="hero-tagline">Alivia el dolor. Recupera el movimiento. Vuelve a vivir sin límites.<br>Quiropráctica y masajes terapéuticos de alto nivel<br>en el corazón de Sevilla.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/34629547469" class="btn-gold">Pedir cita</a>
+        <a href="#servicios" class="btn-ghost">Ver servicios</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Scroll</span></div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>5 Estrellas Google</span><span>46 Reseñas</span><span>Sevilla, España</span><span>Quiropráctica Premium</span><span>Masajes Terapéuticos</span><span>Sin Dolor · Más Vida</span><span>5 Estrellas Google</span><span>46 Reseñas</span><span>Sevilla, España</span><span>Quiropráctica Premium</span><span>Masajes Terapéuticos</span><span>Sin Dolor · Más Vida</span><span>5 Estrellas Google</span><span>46 Reseñas</span><span>Sevilla, España</span><span>Quiropráctica Premium</span><span>Masajes Terapéuticos</span>
+    </div>
+  </div>
+
+  <section class="about" id="sobre">
+    <div class="about-grid reveal">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=900&q=85" alt="Quiro_health"/>
+        <div class="about-badge"><div class="n">★5.0</div><div class="l">Google Maps</div></div>
+      </div>
+      <div class="about-text">
+        <p class="eyebrow">Quiénes somos</p>
+        <h2>Tu cuerpo merece<br>lo <em>mejor</em></h2>
+        <p>Quiro_health es el centro de quiropráctica y masajes de referencia en Sevilla, con 46 reseñas de 5 estrellas perfectas en Google Maps. Especialistas en alivio del dolor, rehabilitación y bienestar integral.</p>
+        <p>Combinamos técnicas quiroprácticas avanzadas con masajes terapéuticos para ofrecerte resultados reales desde la primera sesión.</p>
+        <div class="divider"></div>
+        <a href="https://wa.me/34629547469" class="btn-gold">Reservar sesión</a>
+        <div class="about-nums">
+          <div class="a-num"><div class="n">46+</div><div class="l">Reseñas</div></div>
+          <div class="a-num"><div class="n">5★</div><div class="l">Google</div></div>
+          <div class="a-num"><div class="n">100%</div><div class="l">Resultados</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="servicios">
+    <div class="sec-hdr reveal">
+      <p class="eyebrow">Lo que ofrecemos</p>
+      <h2>Nuestros <em>Servicios</em></h2>
+    </div>
+    <div class="srv-grid">
+      <div class="srv reveal"><div class="srv-n">01</div><span class="srv-icon">🦴</span><h3>Quiropráctica</h3><div class="srv-line"></div><p>Ajustes vertebrales precisos para corregir la columna, aliviar el dolor crónico y restaurar la movilidad natural del cuerpo.</p></div>
+      <div class="srv reveal"><div class="srv-n">02</div><span class="srv-icon">💆</span><h3>Masaje Terapéutico</h3><div class="srv-line"></div><p>Técnicas profesionales que liberan la tensión muscular, mejoran la circulación y aceleran la recuperación.</p></div>
+      <div class="srv reveal"><div class="srv-n">03</div><span class="srv-icon">🌿</span><h3>Masaje Relajante</h3><div class="srv-line"></div><p>Sesión de relajación profunda para liberar el estrés acumulado y recuperar el equilibrio mental y físico.</p></div>
+      <div class="srv reveal"><div class="srv-n">04</div><span class="srv-icon">⚡</span><h3>Dolor de Espalda</h3><div class="srv-line"></div><p>Tratamiento especializado para cervicales, lumbares y dorsales. Resultados visibles desde la primera sesión.</p></div>
+      <div class="srv reveal"><div class="srv-n">05</div><span class="srv-icon">🏃</span><h3>Recuperación Deportiva</h3><div class="srv-line"></div><p>Masajes y ajustes específicos para deportistas. Mayor rendimiento, menos lesiones y recuperación más rápida.</p></div>
+      <div class="srv reveal"><div class="srv-n">06</div><span class="srv-icon">✨</span><h3>Plan Personalizado</h3><div class="srv-line"></div><p>Evaluación completa y plan de tratamiento adaptado a tus necesidades específicas. Tu salud, nuestra prioridad.</p></div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="why-inner reveal">
+      <div class="why-left">
+        <p class="eyebrow">Por qué elegirnos</p>
+        <h2>La diferencia<br><em>Quiro_health</em></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><span class="emoji">🏆</span><h4>Especialistas Certificados</h4><p>Profesionales con formación avanzada en quiropráctica y terapia manual. Años de experiencia y resultados probados.</p></div>
+        <div class="why-card"><span class="emoji">⭐</span><h4>46 Reseñas de 5★</h4><p>Cada reseña es un paciente que recuperó su calidad de vida. El mejor aval son nuestros resultados.</p></div>
+        <div class="why-card"><span class="emoji">🎯</span><h4>Resultados Reales</h4><p>No solo aliviamos el dolor — tratamos la causa. Resultados duraderos con un enfoque integral y personalizado.</p></div>
+        <div class="why-card"><span class="emoji">💙</span><h4>Atención Cercana</h4><p>Cada paciente recibe atención individualizada. Te escuchamos, te evaluamos y diseñamos el tratamiento ideal para ti.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="galeria">
+    <div class="gal-grid">
+      <div class="gal-item row2">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=700&q=85" alt="Quiropráctica"/>
+        <div class="gal-ov"><span class="gal-lbl">El Centro</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=85" alt="Masaje"/>
+        <div class="gal-ov"><span class="gal-lbl">Masaje</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&q=85" alt="Terapia"/>
+        <div class="gal-ov"><span class="gal-lbl">Terapia</span></div>
+      </div>
+      <div class="gal-item span2">
+        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=900&q=85" alt="Bienestar"/>
+        <div class="gal-ov"><span class="gal-lbl">Bienestar</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=85" alt="Recuperación"/>
+        <div class="gal-ov"><span class="gal-lbl">Recuperación</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="resenas">
+    <p class="eyebrow reveal">Lo que dicen nuestros pacientes</p>
+    <h2 class="reveal">Reseñas <em>reales</em></h2>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="rev-q">"</div><p class="rev-txt">Llevaba meses con dolor de cervicales y en dos sesiones noté una mejoría increíble. El trato es excepcional y los resultados hablan por sí solos. Totalmente recomendado.</p><div class="rev-ft"><div class="rev-author">Carlos M.<span>Sevilla · Google Maps</span></div><div class="rev-stars">★★★★★</div></div></div>
+      <div class="rev reveal"><div class="rev-q">"</div><p class="rev-txt">El mejor centro de quiropráctica de Sevilla. Profesionalismo al máximo, instalaciones cuidadas y un equipo que realmente sabe lo que hace. Ya no concibo la vida sin mis sesiones.</p><div class="rev-ft"><div class="rev-author">Laura P.<span>Triana · Google Maps</span></div><div class="rev-stars">★★★★★</div></div></div>
+      <div class="rev reveal"><div class="rev-q">"</div><p class="rev-txt">Vine con una contractura terrible en la espalda y salí como nuevo. La atención es muy personalizada y se nota que tienen mucha experiencia. Sin duda los mejores de la zona.</p><div class="rev-ft"><div class="rev-author">Antonio R.<span>Nervión · Google Maps</span></div><div class="rev-stars">★★★★★</div></div></div>
+    </div>
+  </section>
+
+  <section class="booking">
+    <div class="booking-bg"></div>
+    <div class="booking-ov"></div>
+    <div class="booking-content reveal">
+      <p class="eyebrow">Reserva tu sesión</p>
+      <h2>Empieza a vivir<br>sin <em>dolor</em></h2>
+      <p>Pide tu cita por WhatsApp en segundos. Primera consulta con evaluación completa y plan de tratamiento personalizado.</p>
+      <div class="booking-btns">
+        <a href="https://wa.me/34629547469" class="btn-wa">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Pedir cita por WhatsApp
+        </a>
+        <a href="#horarios" class="btn-ghost">Ver horarios</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="social-bar">
+    <h3>Síguenos en <em>redes</em></h3>
+    <div class="s-icons">
+      <a href="#" class="s-icon ig"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></a>
+      <a href="#" class="s-icon fb"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Facebook</span></a>
+      <a href="https://wa.me/34629547469" class="s-icon wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp</span></a>
+      <a href="#" class="s-icon tt"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok</span></a>
+    </div>
+  </div>
+
+  <section class="hours" id="horarios">
+    <div class="hours-inner">
+      <div class="hours-left reveal">
+        <p class="eyebrow">Encuéntranos</p>
+        <h2>Horarios &<br><em>Contacto</em></h2>
+        <p>Reserva tu sesión por WhatsApp con antelación para asegurar tu horario preferido.</p>
+        <div class="c-items">
+          <div class="c-item">📍 <a href="https://maps.google.com/?q=Quiro+health+Sevilla" target="_blank">Sevilla, Andalucía, España</a></div>
+          <div class="c-item">📱 <a href="https://wa.me/34629547469">+34 629 54 74 69</a></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="h-row"><span class="h-day">Lunes</span><span class="h-time">09:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Martes</span><span class="h-time">09:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Miércoles</span><span class="h-time">09:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Jueves</span><span class="h-time">09:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Viernes</span><span class="h-time">09:00 — 19:00</span></div>
+        <div class="h-row"><span class="h-day">Sábado</span><span class="h-time">10:00 — 14:00</span></div>
+        <div class="h-row"><span class="h-day">Domingo</span><span class="h-time closed">Cerrado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="f-brand">
+        <div class="f-logo">Quiro<span>_health</span></div>
+        <p>Centro de quiropráctica y masajes de referencia en Sevilla. 46 reseñas de 5 estrellas. Tu bienestar, nuestra misión.</p>
+        <div class="f-soc">
+          <a href="#"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="https://wa.me/34629547469"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="#servicios">Quiropráctica</a></li>
+          <li><a href="#servicios">Masaje Terapéutico</a></li>
+          <li><a href="#servicios">Masaje Relajante</a></li>
+          <li><a href="#servicios">Dolor de Espalda</a></li>
+          <li><a href="#servicios">Recuperación Deportiva</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="https://wa.me/34629547469">WhatsApp</a></li>
+          <li><a href="#horarios">Horarios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Quiro_health · Sevilla, España</p>
+      <p style="color:rgba(212,175,55,.18)">★★★★★ 46 Reseñas Google</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/34629547469" class="wa-float">
+    <div class="wa-pulse"></div>
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80); });
+    const observer = new IntersectionObserver((e) => { e.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); }); }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
